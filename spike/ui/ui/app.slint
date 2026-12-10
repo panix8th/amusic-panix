@@ -1,0 +1,170 @@
+// Tempo Phase 0 UI spike: a virtualized 20,000-row song table and a
+// 500-album artwork grid. Rows come from Rust models (Vec or SQLite pages);
+// artwork arrives asynchronously at the exact pixel size of a tile.
+
+import { ListView } from "std-widgets.slint";
+
+export struct SongRow {
+    title: string,
+    artist: string,
+    album: string,
+    genre: string,
+    year: string,
+    duration: string,
+    plays: string,
+}
+
+export struct AlbumTile {
+    title: string,
+    artist: string,
+    art: image,
+}
+
+export struct AlbumRow {
+    tiles: [AlbumTile],
+}
+
+component HeaderCell inherits Text {
+    color: #9a9aa6;
+    font-size: 12px;
+    vertical-alignment: center;
+    overflow: elide;
+}
+
+component Cell inherits Text {
+    color: #e6e6ec;
+    font-size: 13px;
+    vertical-alignment: center;
+    overflow: elide;
+}
+
+export component AppWindow inherits Window {
+    in property <[SongRow]> songs;
+    in property <[AlbumRow]> albums;
+    // 0 = song table, 1 = album grid
+    in property <int> view: 0;
+    in property <string> status;
+    in property <length> tile-size: 160px;
+    in property <length> row-height: 28px;
+    in-out property <length> songs-y;
+    in-out property <length> albums-y;
+    out property <length> songs-content-height: songs-list.content-height;
+    out property <length> songs-visible-height: songs-list.visible-height;
+    out property <length> albums-content-height: albums-list.content-height;
+    out property <length> albums-visible-height: albums-list.visible-height;
+    // Called once per rendered frame while either list scrolls (frame timing
+    // for renderers without a rendering notifier, e.g. the software renderer).
+    pure callback frame-probe(length, length) -> float;
+
+    title: "Tempo Phase 0 UI spike";
+    preferred-width: 1280px;
+    preferred-height: 800px;
+    background: #111114;
+
+    VerticalLayout {
+        Rectangle {
+            height: 36px;
+            background: #1b1b21;
+            HorizontalLayout {
+                padding-left: 12px;
+                padding-right: 12px;
+                Text {
+                    text: root.status;
+                    color: #c8c8d2;
+                    font-size: 13px;
+                    vertical-alignment: center;
+                    accessible-role: text;
+                }
+                Rectangle {
+                    width: 1px;
+                    height: 1px;
+                    background: #1b1b21;
+                    opacity: root.frame-probe(root.songs-y, root.albums-y);
+                }
+            }
+        }
+
+        Rectangle {
+            Rectangle {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                visible: root.view == 0;
+                VerticalLayout {
+                    Rectangle {
+                        height: 28px;
+                        background: #17171c;
+                        HorizontalLayout {
+                            padding-left: 12px;
+                            padding-right: 12px;
+                            spacing: 8px;
+                            HeaderCell { text: "Title"; width: 26%; }
+                            HeaderCell { text: "Artist"; width: 18%; }
+                            HeaderCell { text: "Album"; width: 22%; }
+                            HeaderCell { text: "Genre"; width: 10%; }
+                            HeaderCell { text: "Year"; width: 6%; }
+                            HeaderCell { text: "Time"; width: 6%; horizontal-alignment: right; }
+                            HeaderCell { text: "Plays"; horizontal-alignment: right; }
+                        }
+                    }
+                    songs-list := ListView {
+                        content-y <=> root.songs-y;
+                        for song in root.songs: Rectangle {
+                            height: root.row-height;
+                            HorizontalLayout {
+                                padding-left: 12px;
+                                padding-right: 12px;
+                                spacing: 8px;
+                                Cell { text: song.title; width: 26%; }
+                                Cell { text: song.artist; width: 18%; color: #b8b8c4; }
+                                Cell { text: song.album; width: 22%; color: #b8b8c4; }
+                                Cell { text: song.genre; width: 10%; color: #9a9aa6; }
+                                Cell { text: song.year; width: 6%; color: #9a9aa6; }
+                                Cell { text: song.duration; width: 6%; color: #9a9aa6; horizontal-alignment: right; }
+                                Cell { text: song.plays; color: #9a9aa6; horizontal-alignment: right; }
+                            }
+                            Rectangle {
+                                y: parent.height - 1px;
+                                height: 1px;
+                                background: #1c1c22;
+                            }
+                        }
+                    }
+                }
+            }
+
+            Rectangle {
+                x: 0;
+                y: 0;
+                width: parent.width;
+                height: parent.height;
+                visible: root.view == 1;
+                albums-list := ListView {
+                    content-y <=> root.albums-y;
+                    for row in root.albums: HorizontalLayout {
+                        padding: 12px;
+                        spacing: 16px;
+                        alignment: start;
+                        height: root.tile-size + 64px;
+                        for tile in row.tiles: VerticalLayout {
+                            width: root.tile-size;
+                            spacing: 4px;
+                            alignment: start;
+                            Image {
+                                source: tile.art;
+                                width: root.tile-size;
+                                height: root.tile-size;
+                                image-fit: cover;
+                                accessible-role: image;
+                                accessible-label: tile.title;
+                            }
+                            Cell { text: tile.title; }
+                            Cell { text: tile.artist; color: #9a9aa6; font-size: 12px; }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

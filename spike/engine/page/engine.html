@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<!-- MusicKit's authorize() popup needs a referrer; an empty referrer makes
+     authorization fail with AUTHORIZATION_ERROR "Unauthorized". -->
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="color-scheme" content="dark light">
+<title>Tempo engine (Phase 0 spike)</title>
+<style>
+  html, body { margin: 0; height: 100%; font: 14px/1.4 "Segoe UI Variable", "Segoe UI", system-ui, sans-serif; }
+  body { display: grid; place-items: center; background: #15161a; color: #e8e8ec; }
+  main { width: min(420px, 90vw); text-align: center; }
+  h1 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
+  p { margin: 6px 0; color: #a9a9b3; }
+  #status { min-height: 1.4em; }
+  button { margin-top: 18px; padding: 10px 22px; border: 0; border-radius: 8px; font: inherit; font-weight: 600;
+           background: #fa2d48; color: #fff; cursor: pointer; }
+  button:focus-visible { outline: 2px solid #fff; outline-offset: 2px; }
+  [hidden] { display: none !important; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Tempo engine</h1>
+  <p id="status" role="status" aria-live="polite">Starting…</p>
+  <p id="now"></p>
+  <button id="signin" type="button" hidden>Sign in to Apple Music</button>
+</main>
+<!-- engine.js installs its EME/media hooks before it loads MusicKit JS. -->
+<script src="engine.js"></script>
+</body>
+</html>

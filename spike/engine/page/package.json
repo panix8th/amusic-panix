@@ -1,0 +1,11 @@
+{
+  "name": "tempo-engine-page-spike",
+  "private": true,
+  "description": "Phase 0 engine page. engine.js is committed so running the spike does not need Node.",
+  "scripts": {
+    "build": "tsc -p tsconfig.json"
+  },
+  "devDependencies": {
+    "typescript": "^6.0.0"
+  }
+}

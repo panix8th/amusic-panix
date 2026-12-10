@@ -1,0 +1,13 @@
+[package]
+name = "spike-api"
+description = "Phase 0: the documented Apple Music API from Rust (library paging, search, charts, stations, badges, writes)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+spike-common.workspace = true
+serde_json.workspace = true
+reqwest.workspace = true
+tokio.workspace = true

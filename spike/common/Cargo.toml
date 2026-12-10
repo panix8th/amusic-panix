@@ -1,0 +1,28 @@
+[package]
+name = "spike-common"
+description = "Shared helpers for the Phase 0 spikes (memory sampling, results, tokens)"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[dependencies]
+serde_json.workspace = true
+
+[target.'cfg(windows)'.dependencies]
+windows = { workspace = true, features = [
+    "Win32_Foundation",
+    "Win32_System_ProcessStatus",
+    "Win32_System_Threading",
+    "Win32_System_Diagnostics_ToolHelp",
+    "Win32_Security_Credentials",
+    "Win32_System_SystemInformation",
+    "Win32_System_Registry",
+    "Win32_Graphics_Gdi",
+    "Wdk_System_Threading",
+    "Wdk_System_SystemServices",
+    "Foundation",
+    "Foundation_Collections",
+    "Media",
+    "Media_Control",
+] }

@@ -1,0 +1,30 @@
+[package]
+name = "spike-ui"
+description = "Phase 0: Slint prototype (20k-row virtualized song table, 500-album artwork grid) with memory and frame-time benchmarks"
+version.workspace = true
+edition.workspace = true
+rust-version.workspace = true
+publish = false
+
+[features]
+# Measure the system allocator against mimalloc (spec).
+mimalloc = ["dep:mimalloc"]
+# Skia renderer (downloads prebuilt Skia at build time; large). Off by default.
+skia = ["slint/renderer-skia"]
+
+[dependencies]
+spike-common.workspace = true
+serde_json.workspace = true
+rusqlite.workspace = true
+mimalloc = { workspace = true, optional = true }
+slint = { workspace = true, features = [
+    "std",
+    "backend-winit",
+    "renderer-femtovg",
+    "renderer-software",
+    "accessibility",
+    "compat-1-2",
+] }
+
+[build-dependencies]
+slint-build.workspace = true
