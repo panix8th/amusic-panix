@@ -1,0 +1,1102 @@
+{
+  "api_base": "http://127.0.0.1:8771",
+  "capabilities": [
+    {
+      "evidence": "storefront de",
+      "feature": "Music User Token accepted (/v1/me/storefront)",
+      "result": "works"
+    },
+    {
+      "evidence": "catalog calls succeed",
+      "feature": "Developer token accepted",
+      "result": "works"
+    },
+    {
+      "evidence": "10 songs, 10 albums, 1 playlists, 1 videos",
+      "feature": "Charts (songs, albums, playlists, music videos)",
+      "result": "works"
+    },
+    {
+      "evidence": "us: 10 songs, 5 of them also in the de top 10",
+      "feature": "Charts for another country (storefront switch)",
+      "result": "works"
+    },
+    {
+      "evidence": "2 genres",
+      "feature": "Genres",
+      "result": "works"
+    },
+    {
+      "evidence": "genre 14: 20 items",
+      "feature": "Charts per genre (browse by genre)",
+      "result": "works"
+    },
+    {
+      "evidence": "1 ms; albums 1, artists 1, songs 10, top 1",
+      "feature": "Catalog search (grouped, with top results)",
+      "result": "works"
+    },
+    {
+      "evidence": "3 terms for \"lov\" in 1 ms",
+      "feature": "Search hints (type-ahead terms)",
+      "result": "works"
+    },
+    {
+      "evidence": "2 suggestions in 1 ms",
+      "feature": "Search suggestions (terms + top results)",
+      "result": "works"
+    },
+    {
+      "evidence": "top search hit was the right song for 5 of 10 chart songs; p50 1 ms",
+      "feature": "Map title + artist (SMTC) to a catalog id",
+      "result": "partial"
+    },
+    {
+      "evidence": "1 match(es)",
+      "feature": "Look up songs by ISRC",
+      "result": "works"
+    },
+    {
+      "evidence": "audioTraits [\"lossless\",\"lossy-stereo\",\"hi-res-lossless\"], audioVariants null, hasLyrics true, isAppleDigitalMaster true",
+      "feature": "Song details (+ audioTraits / audioVariants)",
+      "result": "works"
+    },
+    {
+      "evidence": "chart albums: dolby-atmos 5/10, hi-res-lossless 3/10, lossless 10/10, lossy-stereo 10/10",
+      "feature": "Audio badges per album (Lossless / Hi-Res / Atmos)",
+      "result": "works"
+    },
+    {
+      "evidence": "editorialNotes on 4/10 chart albums; recordLabel present: true",
+      "feature": "Editorial notes, label, release date",
+      "result": "works"
+    },
+    {
+      "evidence": "160px → [160,160] 2.0 KB; 320px → [320,320] 2.0 KB; 600px → [600,600] 2.0 KB",
+      "feature": "Artwork at exact pixel sizes ({w}x{h} template)",
+      "result": "works"
+    },
+    {
+      "evidence": "10 of 10 songs in one request, 1 ms",
+      "feature": "Batch lookup by id (up to 300 per request)",
+      "result": "works"
+    },
+    {
+      "evidence": "full-albums 2, singles 2, appears-on-albums 2, compilation-albums 2, live-albums 2, similar-artists 2, top-songs 2, latest-release 2, top-music-videos 2; failed: featured-playlists: HTTP 404 (40400 Resource Not Found)",
+      "feature": "Artist pages (discography, singles, appears on, similar)",
+      "result": "partial"
+    },
+    {
+      "evidence": "1 station(s)",
+      "feature": "Station from a song",
+      "result": "works"
+    },
+    {
+      "evidence": "1 station(s)",
+      "feature": "Station from an artist",
+      "result": "works"
+    },
+    {
+      "evidence": "albums have no station relationship; start the station of the album's first song or of its artist",
+      "feature": "Station from an album",
+      "result": "not documented"
+    },
+    {
+      "evidence": "1 station(s)",
+      "feature": "Live radio stations",
+      "result": "works"
+    },
+    {
+      "evidence": "1 station(s)",
+      "feature": "Personal station",
+      "result": "works"
+    },
+    {
+      "evidence": "250 items in 3 page(s), p50 2 ms/page; meta.total 250; next links yes",
+      "feature": "Library songs: paging",
+      "result": "works"
+    },
+    {
+      "evidence": "120 items in 2 page(s), p50 2 ms/page; meta.total 120; next links yes",
+      "feature": "Library albums: paging",
+      "result": "works"
+    },
+    {
+      "evidence": "5 items in 1 page(s), p50 1 ms/page; meta.total 5; next links no (single page)",
+      "feature": "Library playlists: paging",
+      "result": "works"
+    },
+    {
+      "evidence": "3 items in 1 page(s), p50 3 ms/page; meta.total 3; next links no (single page)",
+      "feature": "Library artists: paging",
+      "result": "works"
+    },
+    {
+      "evidence": "0 items in 1 page(s), p50 1 ms/page; meta.total 0; next links no (single page)",
+      "feature": "Library music-videos: paging",
+      "result": "works"
+    },
+    {
+      "evidence": "3 tracks on the first page",
+      "feature": "Library playlist tracks",
+      "result": "works"
+    },
+    {
+      "evidence": "50/100 songs carry a catalog resource; 3 ms, 57 KB per 100",
+      "feature": "Library songs with their catalog versions (include=catalog)",
+      "result": "works"
+    },
+    {
+      "evidence": "100 library songs: 1.3 KB on the wire with gzip vs 25.9 KB uncompressed",
+      "feature": "Compressed responses (Accept-Encoding: gzip)",
+      "result": "works"
+    },
+    {
+      "evidence": "1 results in 1 ms (Tempo searches its own SQLite index; this is the fallback)",
+      "feature": "Library search (server side)",
+      "result": "works"
+    },
+    {
+      "evidence": "10 items",
+      "feature": "Recently added",
+      "result": "works"
+    },
+    {
+      "evidence": "1 groups: music-recommendations (2 items)",
+      "feature": "Recommendations (Home: made for you, mixes)",
+      "result": "works"
+    },
+    {
+      "evidence": "5 items",
+      "feature": "Recently played (albums, playlists, stations)",
+      "result": "works"
+    },
+    {
+      "evidence": "5 tracks",
+      "feature": "Recently played tracks",
+      "result": "works"
+    },
+    {
+      "evidence": "5 stations",
+      "feature": "Recent radio stations",
+      "result": "works"
+    },
+    {
+      "evidence": "5 items",
+      "feature": "Heavy rotation",
+      "result": "works"
+    },
+    {
+      "evidence": "HTTP 404 = the song has no rating (documented answer)",
+      "feature": "Read ratings (love / dislike)",
+      "result": "works"
+    },
+    {
+      "evidence": "PUT 200 → read back loved; restore 204 → rating none (was none)",
+      "feature": "Love / unlove (ratings write)",
+      "result": "works"
+    },
+    {
+      "evidence": "HTTP 202 for a song already in the library (no change)",
+      "feature": "Add to library",
+      "result": "works"
+    },
+    {
+      "evidence": "HTTP 201: \"Tempo Phase 0 test (safe to delete)\" created",
+      "feature": "Create playlist (with a first track)",
+      "result": "works"
+    },
+    {
+      "evidence": "HTTP 204; playlist now lists 2 track(s)",
+      "feature": "Add tracks to a playlist",
+      "result": "works"
+    },
+    {
+      "evidence": "no documented endpoint (PATCH on library playlists is not in Apple's reference); not attempted",
+      "feature": "Rename a playlist",
+      "result": "not documented"
+    },
+    {
+      "evidence": "no documented endpoint; not attempted",
+      "feature": "Remove tracks from a playlist",
+      "result": "not documented"
+    },
+    {
+      "evidence": "no documented endpoint; not attempted",
+      "feature": "Delete a playlist",
+      "result": "not documented"
+    },
+    {
+      "evidence": "no documented endpoint; not attempted",
+      "feature": "Remove items from the library",
+      "result": "not documented"
+    },
+    {
+      "evidence": "no documented endpoint for third parties; Tempo uses LRCLIB (spec)",
+      "feature": "Lyrics from Apple",
+      "result": "not documented"
+    },
+    {
+      "evidence": "MusicKit JS plays AAC 256 kbps; the badges above are catalog metadata only",
+      "feature": "Lossless / Hi-Res playback through MusicKit JS",
+      "result": "not available"
+    }
+  ],
+  "developer_token_days_left": 181,
+  "environment": {
+    "arch": "x86_64",
+    "build_profile": "debug",
+    "logical_cpus": 4,
+    "measured_at": "2026-12-10T16:45:41Z",
+    "os": "Ubuntu 24.04.5 LTS (Linux 6.18.44-fc-v1478) - NOT a Windows measurement",
+    "refresh_hz": null,
+    "total_ram_mb": 16087
+  },
+  "facts": {
+    "album_attribute_keys": [
+      "artistName",
+      "artwork",
+      "audioVariants",
+      "editorialNotes",
+      "name",
+      "recordLabel",
+      "releaseDate",
+      "trackCount"
+    ],
+    "album_badges": {
+      "albums": 10,
+      "counts": {
+        "dolby-atmos": 5,
+        "hi-res-lossless": 3,
+        "lossless": 10,
+        "lossy-stereo": 10
+      },
+      "with_editorial_notes": 4
+    },
+    "artwork_sizes": [
+      {
+        "dims": [
+          160,
+          160
+        ],
+        "kb": 2.0,
+        "ms": 1.0,
+        "requested": 160,
+        "status": 200
+      },
+      {
+        "dims": [
+          320,
+          320
+        ],
+        "kb": 2.0,
+        "ms": 1.0,
+        "requested": 320,
+        "status": 200
+      },
+      {
+        "dims": [
+          600,
+          600
+        ],
+        "kb": 2.0,
+        "ms": 1.1,
+        "requested": 600,
+        "status": 200
+      }
+    ],
+    "charts": [
+      {
+        "chart": "most-played",
+        "items": 10,
+        "name": "Top Songs"
+      },
+      {
+        "chart": "most-played",
+        "items": 10,
+        "name": "Top Albums"
+      },
+      {
+        "chart": "most-played",
+        "items": 1,
+        "name": "Top Playlists"
+      },
+      {
+        "chart": "most-played",
+        "items": 1,
+        "name": "Top Videos"
+      }
+    ],
+    "gzip_library_page": {
+      "content_encoding": "gzip",
+      "identity_kb": 25.9,
+      "status": 200,
+      "wire_kb": 1.3
+    },
+    "library_paging": [
+      {
+        "attribute_presence": {
+          "albumName": "100%",
+          "artistName": "100%",
+          "durationInMillis": "100%",
+          "genreNames": "100%",
+          "name": "100%",
+          "playParams": "100%"
+        },
+        "estimated_full_sync_s": 0.0,
+        "first_page_kb": 25.9,
+        "items": 250,
+        "kind": "songs",
+        "meta_total": 250,
+        "page_ms": {
+          "max": 3.0,
+          "mean": 2.2,
+          "min": 1.8,
+          "n": 3,
+          "p50": 1.8,
+          "p95": 2.88,
+          "p99": 2.98
+        },
+        "pages": 3,
+        "seconds": 0.0,
+        "with_catalog_id": 125
+      },
+      {
+        "attribute_presence": {
+          "dateAdded": "100%",
+          "name": "100%",
+          "trackCount": "100%"
+        },
+        "estimated_full_sync_s": 0.0,
+        "first_page_kb": 14.7,
+        "items": 120,
+        "kind": "albums",
+        "meta_total": 120,
+        "page_ms": {
+          "max": 1.9,
+          "mean": 1.55,
+          "min": 1.2,
+          "n": 2,
+          "p50": 1.55,
+          "p95": 1.86,
+          "p99": 1.89
+        },
+        "pages": 2,
+        "seconds": 0.0,
+        "with_catalog_id": 0
+      },
+      {
+        "attribute_presence": {
+          "canEdit": "100%",
+          "dateAdded": "100%",
+          "name": "100%"
+        },
+        "estimated_full_sync_s": 0.0,
+        "first_page_kb": 0.8,
+        "items": 5,
+        "kind": "playlists",
+        "meta_total": 5,
+        "page_ms": {
+          "max": 1.1,
+          "mean": 1.1,
+          "min": 1.1,
+          "n": 1,
+          "p50": 1.1,
+          "p95": 1.1,
+          "p99": 1.1
+        },
+        "pages": 1,
+        "seconds": 0.0,
+        "with_catalog_id": 0
+      },
+      {
+        "attribute_presence": {
+          "name": "100%"
+        },
+        "estimated_full_sync_s": 0.0,
+        "first_page_kb": 0.3,
+        "items": 3,
+        "kind": "artists",
+        "meta_total": 3,
+        "page_ms": {
+          "max": 3.1,
+          "mean": 3.1,
+          "min": 3.1,
+          "n": 1,
+          "p50": 3.1,
+          "p95": 3.1,
+          "p99": 3.1
+        },
+        "pages": 1,
+        "seconds": 0.0,
+        "with_catalog_id": 0
+      },
+      {
+        "attribute_presence": {},
+        "estimated_full_sync_s": 0.0,
+        "first_page_kb": 0.0,
+        "items": 0,
+        "kind": "music-videos",
+        "meta_total": 0,
+        "page_ms": {
+          "max": 1.3,
+          "mean": 1.3,
+          "min": 1.3,
+          "n": 1,
+          "p50": 1.3,
+          "p95": 1.3,
+          "p99": 1.3
+        },
+        "pages": 1,
+        "seconds": 0.0,
+        "with_catalog_id": 0
+      }
+    ],
+    "mapping_search_ms": {
+      "max": 1.3,
+      "mean": 1.0,
+      "min": 0.9,
+      "n": 10,
+      "p50": 1.0,
+      "p95": 1.21,
+      "p99": 1.28
+    },
+    "song_attribute_keys": [
+      "albumName",
+      "artistName",
+      "artwork",
+      "audioTraits",
+      "durationInMillis",
+      "hasLyrics",
+      "isAppleDigitalMaster",
+      "isrc",
+      "name",
+      "playParams"
+    ],
+    "storefront": "de",
+    "storefront_language": "de-DE"
+  },
+  "first_request_ms": 5.4,
+  "log": [
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 5.4,
+      "name": "me: storefront",
+      "note": "",
+      "path": "/v1/me/storefront",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 22,
+      "kb": 9.2,
+      "method": "GET",
+      "ms": 2.5,
+      "name": "catalog: charts",
+      "note": "",
+      "path": "/v1/catalog/de/charts?types=songs,albums,playlists,music-videos&limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 10,
+      "kb": 5.5,
+      "method": "GET",
+      "ms": 2.7,
+      "name": "catalog: charts, second storefront",
+      "note": "",
+      "path": "/v1/catalog/us/charts?types=songs&limit=10",
+      "retries_429": 1,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 1.3,
+      "name": "catalog: genres",
+      "note": "",
+      "path": "/v1/catalog/de/genres?limit=50",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 20,
+      "kb": 9.0,
+      "method": "GET",
+      "ms": 1.3,
+      "name": "catalog: charts by genre",
+      "note": "",
+      "path": "/v1/catalog/de/charts?types=songs,albums&genre=14&limit=5",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 13,
+      "kb": 6.4,
+      "method": "GET",
+      "ms": 1.2,
+      "name": "catalog: search",
+      "note": "",
+      "path": "/v1/catalog/de/search?term=love&types=songs,albums,artists,playlists,stations,music-videos&limit=10&with=topResults",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 3,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: search hints",
+      "note": "",
+      "path": "/v1/catalog/de/search/hints?term=lov&limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: search suggestions",
+      "note": "",
+      "path": "/v1/catalog/de/search/suggestions?term=lov&kinds=terms,topResults&types=songs,albums,artists&limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: songs by ISRC",
+      "note": "",
+      "path": "/v1/catalog/de/songs?filter[isrc]=QZ0000000000",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "catalog: song (extend=audioVariants)",
+      "note": "",
+      "path": "/v1/catalog/de/songs/1000000000?extend=audioVariants&include=artists,albums",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 10,
+      "kb": 3.4,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "catalog: albums batch (extend=audioVariants)",
+      "note": "",
+      "path": "/v1/catalog/de/albums?ids=2000,2001,2002,2003,2004,2005,2006,2007,2008,2009&extend=audioVariants",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 10,
+      "kb": 5.4,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "catalog: songs batch",
+      "note": "",
+      "path": "/v1/catalog/de/songs?ids=1000000000,1000000001,1000000002,1000000003,1000000004,1000000005,1000000006,1000000007,1000000008,1000000009",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: artist view full-albums",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/full-albums?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.3,
+      "name": "catalog: artist view singles",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/singles?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: artist view appears-on-albums",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/appears-on-albums?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "catalog: artist view compilation-albums",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/compilation-albums?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "catalog: artist view live-albums",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/live-albums?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "catalog: artist view similar-artists",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/similar-artists?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 4.4,
+      "name": "catalog: artist view top-songs",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/top-songs?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "catalog: artist view latest-release",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/latest-release?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: artist view featured-playlists",
+      "note": "40400 Resource Not Found",
+      "path": "/v1/catalog/de/artists/900/view/featured-playlists?limit=10",
+      "retries_429": 0,
+      "status": 404
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 2,
+      "kb": 0.6,
+      "method": "GET",
+      "ms": 2.5,
+      "name": "catalog: artist view top-music-videos",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/view/top-music-videos?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 0.8,
+      "name": "catalog: song station",
+      "note": "",
+      "path": "/v1/catalog/de/songs/1000000000/station",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.0,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "catalog: artist station",
+      "note": "",
+      "path": "/v1/catalog/de/artists/900/station",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 1.6,
+      "name": "catalog: live radio stations",
+      "note": "",
+      "path": "/v1/catalog/de/stations?filter[featured]=apple-music-live-radio",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "catalog: personal station",
+      "note": "",
+      "path": "/v1/catalog/de/stations?filter[identity]=personal",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 100,
+      "kb": 25.9,
+      "method": "GET",
+      "ms": 3.0,
+      "name": "me: library songs",
+      "note": "",
+      "path": "/v1/me/library/songs?limit=100",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 100,
+      "kb": 14.7,
+      "method": "GET",
+      "ms": 1.9,
+      "name": "me: library albums",
+      "note": "",
+      "path": "/v1/me/library/albums?limit=100",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 5,
+      "kb": 0.8,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "me: library playlists",
+      "note": "",
+      "path": "/v1/me/library/playlists?limit=100",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 3,
+      "kb": 0.3,
+      "method": "GET",
+      "ms": 3.1,
+      "name": "me: library artists",
+      "note": "",
+      "path": "/v1/me/library/artists?limit=100",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.0,
+      "method": "GET",
+      "ms": 1.3,
+      "name": "me: library music-videos",
+      "note": "",
+      "path": "/v1/me/library/music-videos?limit=100",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 3,
+      "kb": 1.6,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "me: library playlist tracks",
+      "note": "",
+      "path": "/v1/me/library/playlists/{library-id}/tracks?limit=100",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 100,
+      "kb": 57.3,
+      "method": "GET",
+      "ms": 3.0,
+      "name": "me: library songs page with catalog",
+      "note": "",
+      "path": "/v1/me/library/songs?limit=100&include=catalog",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.3,
+      "method": "GET",
+      "ms": 1.2,
+      "name": "me: library search",
+      "note": "",
+      "path": "/v1/me/library/search?term=…&types=library-songs,library-albums,library-artists,library-playlists&limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 10,
+      "kb": 1.5,
+      "method": "GET",
+      "ms": 1.6,
+      "name": "me: recently added",
+      "note": "",
+      "path": "/v1/me/library/recently-added?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.7,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "me: recommendations",
+      "note": "",
+      "path": "/v1/me/recommendations?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 5,
+      "kb": 1.7,
+      "method": "GET",
+      "ms": 1.0,
+      "name": "me: recently played",
+      "note": "",
+      "path": "/v1/me/recent/played?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 5,
+      "kb": 1.7,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "me: recently played tracks",
+      "note": "",
+      "path": "/v1/me/recent/played/tracks?limit=10&types=songs,library-songs",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 5,
+      "kb": 1.7,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "me: recent radio stations",
+      "note": "",
+      "path": "/v1/me/recent/radio-stations?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 5,
+      "kb": 1.7,
+      "method": "GET",
+      "ms": 1.1,
+      "name": "me: heavy rotation",
+      "note": "",
+      "path": "/v1/me/history/heavy-rotation?limit=10",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 0.8,
+      "name": "me: rating of a catalog song",
+      "note": "40400 Resource Not Found",
+      "path": "/v1/me/ratings/songs?ids=1000000000",
+      "retries_429": 0,
+      "status": 404
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "write: rating before",
+      "note": "40400 Resource Not Found",
+      "path": "/v1/me/ratings/songs/1000000000",
+      "retries_429": 0,
+      "status": 404
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.1,
+      "method": "PUT",
+      "ms": 0.9,
+      "name": "write: love song",
+      "note": "",
+      "path": "/v1/me/ratings/songs/1000000000",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 0.8,
+      "name": "write: rating after love",
+      "note": "",
+      "path": "/v1/me/ratings/songs/1000000000",
+      "retries_429": 0,
+      "status": 200
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.0,
+      "method": "DELETE",
+      "ms": 0.7,
+      "name": "write: remove rating (restore)",
+      "note": "",
+      "path": "/v1/me/ratings/songs/1000000000",
+      "retries_429": 0,
+      "status": 204
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.1,
+      "method": "GET",
+      "ms": 0.9,
+      "name": "write: rating after restore",
+      "note": "40400 Resource Not Found",
+      "path": "/v1/me/ratings/songs/1000000000",
+      "retries_429": 0,
+      "status": 404
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.0,
+      "method": "POST",
+      "ms": 0.8,
+      "name": "write: add to library (already there)",
+      "note": "",
+      "path": "/v1/me/library?ids[songs]=1000000000",
+      "retries_429": 0,
+      "status": 202
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 1,
+      "kb": 0.2,
+      "method": "POST",
+      "ms": 0.9,
+      "name": "write: create playlist",
+      "note": "",
+      "path": "/v1/me/library/playlists",
+      "retries_429": 0,
+      "status": 201
+    },
+    {
+      "http": "HTTP/1.0",
+      "items": 0,
+      "kb": 0.0,
+      "method": "POST",
+      "ms": 0.7,
+      "name": "write: add track to playlist",
+      "note": "",
+      "path": "/v1/me/library/playlists/{library-id}/tracks",
+      "retries_429": 0,
+      "status": 204
+    }
+  ],
+  "memory": [
+    {
+      "checkpoint": "process start",
+      "commit_mb": null,
+      "private_ws_mb": 0.9,
+      "working_set_mb": 6.1
+    },
+    {
+      "checkpoint": "after first requests (TLS, HTTP/2 up)",
+      "commit_mb": null,
+      "private_ws_mb": 2.8,
+      "working_set_mb": 13.1
+    },
+    {
+      "checkpoint": "after catalog checks",
+      "commit_mb": null,
+      "private_ws_mb": 2.8,
+      "working_set_mb": 13.1
+    },
+    {
+      "checkpoint": "after library paging (responses dropped)",
+      "commit_mb": null,
+      "private_ws_mb": 3.2,
+      "working_set_mb": 13.5
+    }
+  ],
+  "music_user_token": true,
+  "requests": 65,
+  "scenario": "api",
+  "storefront": "de",
+  "throttled_429": 1,
+  "total_seconds": 1.1
+}

@@ -1,0 +1,448 @@
+{
+  "allocator": "system",
+  "art_cache": {
+    "budget_mb": 32,
+    "decoded": 1814,
+    "evictions": 1160,
+    "generate_us_per_tile": {
+      "max": 3427.2,
+      "mean": 454.34,
+      "min": 343.7,
+      "n": 1814,
+      "p50": 413.25,
+      "p95": 596.37,
+      "p99": 781.26
+    },
+    "hits": 6810,
+    "misses": 6354,
+    "peak_mb": 31.9
+  },
+  "data": {
+    "albums": 500,
+    "generate_ms": 4,
+    "model": "vec",
+    "songs": 20000,
+    "vec_build_ms": 9
+  },
+  "environment": {
+    "arch": "x86_64",
+    "build_profile": "release",
+    "logical_cpus": 4,
+    "measured_at": "2026-12-10T16:40:44Z",
+    "os": "Ubuntu 24.04.5 LTS (Linux 6.18.44-fc-v1478) - NOT a Windows measurement",
+    "refresh_hz": null,
+    "total_ram_mb": 16087
+  },
+  "graphics_api": null,
+  "label": "winit-software, vec model, system allocator",
+  "memory_before_window": {
+    "library_loaded": {
+      "commit_mb": null,
+      "peak_working_set_mb": 17.8,
+      "private_ws_mb": 10.7,
+      "private_ws_source": "rss-anon",
+      "working_set_mb": 15.8
+    },
+    "process_start": {
+      "commit_mb": null,
+      "peak_working_set_mb": 5.6,
+      "private_ws_mb": 0.6,
+      "private_ws_source": "rss-anon",
+      "working_set_mb": 5.6
+    }
+  },
+  "memory_manual_startup": null,
+  "phases": [
+    {
+      "art_cache_entries": 24,
+      "art_cache_mb": 2.3,
+      "first_frame_after_show_ms": 14.5,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": null,
+        "frame_budget_ms": 16.67,
+        "frames": 1,
+        "interval_ms": null,
+        "jank_frames": 0,
+        "jank_pct": null
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 31.1,
+        "private_ws_mb": 13.7,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 31.1
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "startup: song table at the top",
+      "render_ms": null,
+      "seconds": 3.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 24,
+      "art_cache_mb": 2.3,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": 62.2,
+        "frame_budget_ms": 16.67,
+        "frames": 498,
+        "interval_ms": {
+          "max": 19.49,
+          "mean": 16.06,
+          "min": 13.01,
+          "n": 497,
+          "p50": 16.05,
+          "p95": 16.39,
+          "p99": 17.17
+        },
+        "jank_frames": 0,
+        "jank_pct": 0.0
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 31.2,
+        "private_ws_mb": 13.8,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 31.2
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "songs: steady scroll 2,000 px/s",
+      "render_ms": null,
+      "seconds": 8.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 24,
+      "art_cache_mb": 2.3,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": 62.2,
+        "frame_budget_ms": 16.67,
+        "frames": 498,
+        "interval_ms": {
+          "max": 23.63,
+          "mean": 16.06,
+          "min": 8.62,
+          "n": 497,
+          "p50": 16.05,
+          "p95": 16.85,
+          "p99": 19.75
+        },
+        "jank_frames": 0,
+        "jank_pct": 0.0
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 31.5,
+        "private_ws_mb": 14.1,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 31.5
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "songs: fling 20,000 px/s",
+      "render_ms": null,
+      "seconds": 8.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 24,
+      "art_cache_mb": 2.3,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": null,
+        "frame_budget_ms": 16.67,
+        "frames": 50,
+        "interval_ms": {
+          "max": 202.84,
+          "mean": 199.81,
+          "min": 189.18,
+          "n": 49,
+          "p50": 200.07,
+          "p95": 202.06,
+          "p99": 202.55
+        },
+        "jank_frames": 49,
+        "jank_pct": null
+      },
+      "jump_to_frame_ms": {
+        "max": 14.02,
+        "mean": 5.33,
+        "min": 4.13,
+        "n": 50,
+        "p50": 4.87,
+        "p95": 6.45,
+        "p99": 10.46
+      },
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 31.5,
+        "private_ws_mb": 14.1,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 31.5
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "songs: 50 random jumps",
+      "render_ms": null,
+      "seconds": 10.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 327,
+      "art_cache_mb": 31.9,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": 62.3,
+        "frame_budget_ms": 16.67,
+        "frames": 750,
+        "interval_ms": {
+          "max": 21.65,
+          "mean": 16.06,
+          "min": 10.19,
+          "n": 749,
+          "p50": 16.05,
+          "p95": 16.59,
+          "p99": 16.85
+        },
+        "jank_frames": 0,
+        "jank_pct": 0.0
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 61.7,
+        "private_ws_mb": 44.3,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 61.7
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "albums: first pass 1,500 px/s",
+      "render_ms": null,
+      "seconds": 12.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 327,
+      "art_cache_mb": 31.9,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": 62.2,
+        "frame_budget_ms": 16.67,
+        "frames": 748,
+        "interval_ms": {
+          "max": 29.76,
+          "mean": 16.07,
+          "min": 4.52,
+          "n": 747,
+          "p50": 16.05,
+          "p95": 16.66,
+          "p99": 17.28
+        },
+        "jank_frames": 1,
+        "jank_pct": 0.1
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 62.7,
+        "private_ws_mb": 45.3,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 62.7
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "albums: second pass 1,500 px/s",
+      "render_ms": null,
+      "seconds": 12.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 327,
+      "art_cache_mb": 31.9,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": null,
+        "frame_budget_ms": 16.67,
+        "frames": 30,
+        "interval_ms": {
+          "max": 201.52,
+          "mean": 199.93,
+          "min": 198.61,
+          "n": 29,
+          "p50": 199.98,
+          "p95": 201.08,
+          "p99": 201.44
+        },
+        "jank_frames": 29,
+        "jank_pct": null
+      },
+      "jump_to_frame_ms": {
+        "max": 3.14,
+        "mean": 2.4,
+        "min": 0.98,
+        "n": 30,
+        "p50": 2.33,
+        "p95": 3.08,
+        "p99": 3.13
+      },
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 62.8,
+        "private_ws_mb": 45.4,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 62.8
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "albums: 30 random jumps",
+      "render_ms": null,
+      "seconds": 6.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 327,
+      "art_cache_mb": 31.9,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": null,
+        "frame_budget_ms": 16.67,
+        "frames": 1,
+        "interval_ms": null,
+        "jank_frames": 0,
+        "jank_pct": null
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 62.8,
+        "private_ws_mb": 45.4,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 62.8
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "minimized (nothing released)",
+      "render_ms": null,
+      "seconds": 4.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 0,
+      "art_cache_mb": 0.0,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": null,
+        "frame_budget_ms": 16.67,
+        "frames": 0,
+        "interval_ms": null,
+        "jank_frames": 0,
+        "jank_pct": null
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 62.3,
+        "private_ws_mb": 37.4,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 54.8
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "tray A: window hidden, caches dropped",
+      "render_ms": null,
+      "seconds": 5.0,
+      "window_exists": true
+    },
+    {
+      "art_cache_entries": 0,
+      "art_cache_mb": 0.0,
+      "first_frame_after_show_ms": null,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": null,
+        "frame_budget_ms": 16.67,
+        "frames": 0,
+        "interval_ms": null,
+        "jank_frames": 0,
+        "jank_pct": null
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 62.3,
+        "private_ws_mb": 37.4,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 50.9
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "tray B: window destroyed, caches dropped",
+      "render_ms": null,
+      "seconds": 5.0,
+      "window_exists": false
+    },
+    {
+      "art_cache_entries": 327,
+      "art_cache_mb": 31.9,
+      "first_frame_after_show_ms": 8.9,
+      "frame_source": "frame-probe",
+      "frames": {
+        "fps": 62.2,
+        "frame_budget_ms": 16.67,
+        "frames": 746,
+        "interval_ms": {
+          "max": 35.1,
+          "mean": 16.08,
+          "min": 3.01,
+          "n": 745,
+          "p50": 16.05,
+          "p95": 16.61,
+          "p99": 17.16
+        },
+        "jank_frames": 2,
+        "jank_pct": 0.3
+      },
+      "jump_to_frame_ms": null,
+      "memory": {
+        "commit_mb": null,
+        "peak_working_set_mb": 62.3,
+        "private_ws_mb": 44.5,
+        "private_ws_source": "rss-anon",
+        "working_set_mb": 61.8
+      },
+      "page_queries": 0,
+      "page_query_us": null,
+      "phase": "window recreated, albums scrolled once",
+      "render_ms": null,
+      "seconds": 12.0,
+      "window_exists": true
+    }
+  ],
+  "process_start_to_first_frame_ms": 42,
+  "refresh_hz": 60.0,
+  "rendering_notifier": false,
+  "scale_factor": 1.0,
+  "scenario": "ui",
+  "slint_backend_env": "winit-software",
+  "tile": {
+    "bytes_decoded": 102400,
+    "logical_px": 160,
+    "physical_px": 160
+  }
+}
