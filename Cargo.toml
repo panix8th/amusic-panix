@@ -1,0 +1,40 @@
+# Tempo: a RAM-light Apple Music player for Windows.
+# The Phase 0 spike in spike/ is a separate workspace.
+[workspace]
+resolver = "3"
+members = ["crates/*"]
+exclude = ["spike"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.88"
+publish = false
+
+[workspace.dependencies]
+tempo-core = { path = "crates/tempo-core" }
+tempo-api = { path = "crates/tempo-api" }
+tempo-engine = { path = "crates/tempo-engine" }
+tempo-companion = { path = "crates/tempo-companion" }
+serde_json = "1"
+# webview2-com 0.39 is built on windows 0.62; keep them in lockstep.
+webview2-com = "0.39"
+windows = "0.62"
+windows-core = "0.62"
+windows-future = "0.3"
+slint = { version = "1.19", default-features = false }
+slint-build = "1.19"
+# Already compiled in by Slint's winit backend (JPEG + PNG): no new crates.
+image = { version = "0.25", default-features = false }
+# native-tls = SChannel on Windows; gzip for the library sync (DECISIONS.md).
+reqwest = { version = "0.13", default-features = false, features = ["native-tls", "json", "http2", "charset", "system-proxy", "gzip"] }
+tokio = { version = "1", features = ["rt", "macros", "time", "sync"] }
+
+[profile.release]
+lto = "fat"
+codegen-units = 1
+panic = "abort"
+strip = true
+
+[profile.dev]
+debug = 1
