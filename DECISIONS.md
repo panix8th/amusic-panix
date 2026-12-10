@@ -35,6 +35,20 @@ Each crate count below comes from `cargo tree` for `x86_64-pc-windows-msvc`, mea
   - The Phase 0 API step measures the real saving. If Apple's API turns out not to compress, the feature goes.
 - **2026-12: The developer token has no `origin` claim by default.** Apple calls the claim optional for web clients. A token made with `-Origin https://engine.tempo.example` is only the retry if sign-in fails (CAPABILITIES.md, Risks).
 
+## Tempo 0.1
+
+- **2026-12-10: Tempo 0.1 was built before the Windows Phase 0 numbers.** You asked for the software itself ("all I asked you to was to create a software"). It follows the provisional design: Slint UI, Companion Mode, and a lazy hidden WebView2 engine. The Phase 0 runner still measures the risks below; 0.1 changes where they show up.
+- **2026-12-10: Apple Music app mode is the default.** It works without the developer token or a sign-in, and plays Lossless through the official app.
+- **2026-12-10: One file.**
+  - The engine page and Microsoft's x64 WebView2 loader are embedded in tempo.exe and unpacked to `%LOCALAPPDATA%\Tempo\engine`. The loader file is named by its content hash, so a running older copy never blocks it.
+  - The loader is loaded at run time (`LoadLibraryW` + `GetProcAddress`), so the same code works for MSVC and MinGW builds.
+- **2026-12-10: The engine's WebView2 controller is visible inside a window that is never shown.** The page then runs like a foreground tab. This is the mitigation for hidden-tab throttling named in CAPABILITIES.md; the soak test confirms or refutes it. The same window becomes the sign-in window when needed.
+- **2026-12-10: Engine commands name the item `itemId`, not `id`.** `id` is the command's reply id. The page tests caught the clash: an album would have been requested by the number of the command.
+- **2026-12-10: The software renderer by default.** It used the least memory in every Linux run; `SLINT_BACKEND=winit-femtovg` switches to OpenGL. The Windows numbers decide the final default.
+- **2026-12-10: Lyrics come from LRCLIB and are kept in memory only.** The exact lookup (title, artist, album, duration) comes first, then a search that prefers synced lyrics within 3 s of the duration. The SQLite cache (tempo-store) comes with the library milestone.
+- **2026-12-10: Buttons are Tempo's own.** Slint's Fluent buttons follow the Windows accent colour, which cannot be overridden, and clashed with Tempo's theme.
+- **Crates not created yet:** `tempo-store`, `tempo-media` and `tempo-integrations` arrive with the milestones that need them. Artwork processing lives in `tempo-app/src/art.rs` until then.
+
 ## Architecture
 
 - **2026-12 (proposed): native UI (Slint) + hidden WebView2 engine, not Tauri.**
