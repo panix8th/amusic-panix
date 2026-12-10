@@ -11,8 +11,24 @@ pub fn environment() -> Value {
         "total_ram_mb": total_ram_mb(),
         "refresh_hz": refresh_hz(),
         "build_profile": if cfg!(debug_assertions) { "debug" } else { "release" },
+        "toolchain": toolchain(),
         "measured_at": crate::results::now_iso(),
     })
+}
+
+/// Which C runtime and linker built this binary. The product uses MSVC; the
+/// prebuilt Phase 0 package is cross-compiled with MinGW-w64 (GNU), which can
+/// shift the host process's own memory by a little. WebView2 is unaffected.
+pub fn toolchain() -> &'static str {
+    if cfg!(target_env = "msvc") {
+        "msvc"
+    } else if cfg!(all(windows, target_env = "gnu")) {
+        "gnu (MinGW-w64, prebuilt package)"
+    } else if cfg!(target_env = "gnu") {
+        "gnu"
+    } else {
+        "other"
+    }
 }
 
 /// True when these numbers may be reported in PERF.md as Windows numbers.

@@ -4,7 +4,9 @@
     results in spike\results\.
 
 .DESCRIPTION
-    Builds the spikes in release mode, then runs them in this order:
+    Builds the spikes in release mode, then runs them in this order. In the
+    prebuilt package (a bin\ folder next to tools\) nothing is built and
+    Rust is not needed.
 
       preflight  Windows version, WebView2 runtime, Apple Music app, Rust, developer token
       build      cargo build --release (plus the mimalloc variant of the UI spike)
@@ -54,10 +56,27 @@ param(
 $ErrorActionPreference = 'Stop'
 Set-StrictMode -Version 3
 
+# "powershell -File run-phase0.ps1 -Only probe,api" passes "probe,api" as one
+# string (only -Command builds arrays), so split on commas here.
+function Split-StepList([string[]] $List) {
+    if (-not $List) { return $List }
+    return @($List | ForEach-Object { $_ -split ',' } | ForEach-Object { $_.Trim() } | Where-Object { $_ })
+}
+$Only = Split-StepList $Only
+$Skip = Split-StepList $Skip
+
 $SpikeDir = Split-Path -Parent $PSScriptRoot
 $Results = Join-Path $SpikeDir 'results'
-$Release = Join-Path $SpikeDir (Join-Path 'target' 'release')
-$MimallocRelease = Join-Path $SpikeDir (Join-Path 'target' (Join-Path 'mimalloc' 'release'))
+# The prebuilt package ships its binaries in bin\ (UI mimalloc variant renamed).
+$Bin = Join-Path $SpikeDir 'bin'
+$Prebuilt = Test-Path -LiteralPath (Join-Path $Bin 'spike-engine.exe')
+if ($Prebuilt) {
+    $Release = $Bin
+    $UiMimalloc = Join-Path $Bin 'spike-ui-mimalloc.exe'
+} else {
+    $Release = Join-Path $SpikeDir (Join-Path 'target' 'release')
+    $UiMimalloc = Join-Path $SpikeDir (Join-Path 'target' (Join-Path 'mimalloc' (Join-Path 'release' 'spike-ui.exe')))
+}
 $env:TEMPO_SPIKE_RESULTS = $Results
 if ($NonInteractive) { $env:TEMPO_SPIKE_NONINTERACTIVE = '1' }
 New-Item -ItemType Directory -Force -Path (Join-Path $Results 'private') | Out-Null
@@ -112,7 +131,6 @@ $Engine = Join-Path $Release 'spike-engine.exe'
 $Companion = Join-Path $Release 'spike-companion.exe'
 $Api = Join-Path $Release 'spike-api.exe'
 $UiSystem = Join-Path $Release 'spike-ui.exe'
-$UiMimalloc = Join-Path $MimallocRelease 'spike-ui.exe'
 $Machine = [ordered]@{}
 
 Invoke-Step 'preflight' 'Windows, WebView2 runtime, Apple Music app, Rust, developer token' {
@@ -152,10 +170,15 @@ Invoke-Step 'preflight' 'Windows, WebView2 runtime, Apple Music app, Rust, devel
     }
     $Machine['displays'] = ($gpus -join '; ')
 
-    if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { throw 'cargo not found: install Rust (see SETUP.md).' }
-    $Machine['rustc'] = (& rustc --version)
-    $hostLine = (& rustc -vV | Where-Object { $_ -like 'host:*' })
-    if ($hostLine -notlike '*x86_64-pc-windows-msvc*') { Write-Warning "Rust host is '$hostLine'; expected x86_64-pc-windows-msvc." }
+    if ($Prebuilt) {
+        $Machine['binaries'] = 'prebuilt package (MinGW-w64 / GNU toolchain, cross-compiled)'
+    } else {
+        if (-not (Get-Command cargo -ErrorAction SilentlyContinue)) { throw 'cargo not found: install Rust (see SETUP.md).' }
+        $Machine['binaries'] = 'built here with cargo'
+        $Machine['rustc'] = (& rustc --version)
+        $hostLine = (& rustc -vV | Where-Object { $_ -like 'host:*' })
+        if ($hostLine -notlike '*x86_64-pc-windows-msvc*') { Write-Warning "Rust host is '$hostLine'; expected x86_64-pc-windows-msvc." }
+    }
 
     $tokenFile = $env:TEMPO_DEV_TOKEN_FILE
     if (-not $tokenFile) { $tokenFile = Join-Path $env:APPDATA 'TempoSpike\developer-token.jwt' }
@@ -174,6 +197,7 @@ Invoke-Step 'preflight' 'Windows, WebView2 runtime, Apple Music app, Rust, devel
 }
 
 Invoke-Step 'build' 'cargo build --release, plus the mimalloc variant of the UI spike' {
+    if ($Prebuilt) { Write-Host 'skipped (prebuilt binaries in bin\)'; return }
     if ($NoBuild) { Write-Host 'skipped (-NoBuild)'; return }
     Push-Location $SpikeDir
     try {
@@ -303,6 +327,6 @@ Write-Host ''
 Write-Host ('Phase 0 finished in {0:n0} minutes.' -f ((Get-Date) - $Started).TotalMinutes) -ForegroundColor Cyan
 $Status.GetEnumerator() | ForEach-Object { Write-Host ('  {0,-10} {1}' -f $_.Key, $_.Value) }
 Write-Host ''
-Write-Host 'Send back spike\results\phase0-report.md (and the .json files next to it).'
-Write-Host 'Do not share spike\results\private\: it contains your library and device names.'
+Write-Host "Send back $(Join-Path $Results 'phase0-report.md') (and the .json files next to it)."
+Write-Host "Do not share $(Join-Path $Results 'private'): it contains your library and device names."
 Write-Host 'Delete the playlist "Tempo Phase 0 test (safe to delete)" in Apple Music if the API write tests created it.'

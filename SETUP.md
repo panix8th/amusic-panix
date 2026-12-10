@@ -1,6 +1,6 @@
 # Manual setup
 
-Everything you need to set up yourself, in order. Phase 0 needs only sections 1 to 6. Keep every key and token out of the repository. `.gitignore` blocks `*.p8` and `*.jwt`, but don't rely on that alone.
+Everything you need to set up yourself, in order. Phase 0 needs sections 1 to 5. Section 6 applies only if you build the tools from source instead of using the prebuilt package. Keep every key and token out of the repository. `.gitignore` blocks `*.p8` and `*.jwt`, but don't rely on that alone.
 
 ## For Phase 0
 
@@ -36,6 +36,7 @@ On <https://developer.apple.com/account>, under Certificates, Identifiers & Prof
    powershell -ExecutionPolicy Bypass -File tools\new-dev-token.ps1 -KeyPath $env:USERPROFILE\Keys\AuthKey_XXXXXXXXXX.p8 -KeyId XXXXXXXXXX -TeamId YYYYYYYYYY
    ```
 
+   - With the prebuilt package, run the same command in the extracted `tempo-phase0` folder instead of `<repo>\spike`.
    - The token is written to `%APPDATA%\TempoSpike\developer-token.jwt` and is valid for 180 days. Apple allows at most about 6 months.
    - The spikes warn you 14 days before it expires.
    - Run the same command again to renew it.
@@ -60,9 +61,9 @@ On <https://developer.apple.com/account>, under Certificates, Identifiers & Prof
 - If it is missing: `winget install Microsoft.EdgeWebView2Runtime`
 - Keep Windows updated. The memory counter that matches Task Manager's "Memory" column (private working set) needs Windows 11 or Windows 10 22H2 with updates from September 2023 or later. On older builds the spikes fall back to another counter and say so.
 
-### 6. Rust and the MSVC build tools (and Git)
+### 6. Rust and the MSVC build tools (and Git): only to build from source
 
-Run these in a terminal:
+Skip this section if you use the prebuilt package. Otherwise run these in a terminal:
 
 ```powershell
 winget install Microsoft.VisualStudio.2022.BuildTools --override "--quiet --wait --add Microsoft.VisualStudio.Workload.VCTools --includeRecommended"
@@ -83,10 +84,26 @@ rustup component add clippy rustfmt
 
 ### Then run Phase 0
 
+**Option A: the prebuilt package.** It needs no Rust and no Visual Studio.
+
+1. Unblock `tempo-phase0-<commit>.zip` (right-click, Properties, Unblock), then extract it.
+2. In PowerShell, in the extracted `tempo-phase0` folder, run:
+
+   ```powershell
+   powershell -ExecutionPolicy Bypass -File tools\run-phase0.ps1 -Soak
+   ```
+
+- The exe files are not code-signed. If SmartScreen appears, choose "More info", then "Run anyway".
+- The package is cross-compiled with the GNU toolchain (MinGW-w64), because the machine that builds it has no MSVC. `spike/tools/package-phase0.sh` rebuilds it, and every result file records the toolchain.
+
+**Option B: build from source.** This needs section 6:
+
 ```powershell
 cd <repo>\spike
 powershell -ExecutionPolicy Bypass -File tools\run-phase0.ps1
 ```
+
+Both routes:
 
 - Plan for about 45 minutes. Keep headphones or speakers on: some checks ask what you hear or see.
 - Add `-Soak` for the 65-minute hidden-playback test.
@@ -94,8 +111,8 @@ powershell -ExecutionPolicy Bypass -File tools\run-phase0.ps1
   - love a song and restore its rating;
   - re-add a song already in your library;
   - create a playlist named "Tempo Phase 0 test (safe to delete)".
-- Results land in `spike\results\`. `phase0-report.md` combines them; send it back together with the `.json` files.
-- `spike\results\private\` holds your library, device names and the Apple Music window tree. Git ignores it. Do not share it.
+- Results land in `tempo-phase0\results\` (prebuilt) or `spike\results\` (from source). `phase0-report.md` combines them; send it back together with the `.json` files.
+- `results\private\` holds your library, device names and the Apple Music window tree. Git ignores it. Do not share it.
 
 ## Later milestones (not needed yet)
 

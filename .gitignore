@@ -22,3 +22,6 @@ node_modules/
 *.swp
 Thumbs.db
 .DS_Store
+
+# Packaged Phase 0 zips (spike/tools/package-phase0.sh)
+dist/

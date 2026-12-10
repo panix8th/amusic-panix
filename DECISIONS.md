@@ -88,5 +88,11 @@ Each crate count below comes from `cargo tree` for `x86_64-pc-windows-msvc`, mea
 - **2026-12: "Memory" = private working set** (Task Manager's "Memory" column), from `PROCESS_MEMORY_COUNTERS_EX2.PrivateWorkingSetSize` ([docs](https://learn.microsoft.com/en-us/windows/win32/api/psapi/ns-psapi-process_memory_counters_ex2)).
   - On builds without it, the spikes count non-shareable pages with `QueryWorkingSet` and record which method was used.
   - Working set and commit (private bytes) are recorded too. Engine memory sums every WebView2 process.
+- **2026-12: A prebuilt Phase 0 package, cross-compiled with MinGW-w64 (GNU toolchain).** You asked for an exe, and the build machine has no MSVC.
+  - `spike/tools/package-phase0.sh` builds it. The zip holds the five exes, the engine page, `WebView2Loader.dll` and both PowerShell scripts.
+  - `run-phase0.ps1` uses `bin\` when it exists and then needs no Rust.
+  - Effect on the numbers: the tools' own memory can differ a little from an MSVC build (another C runtime, and WebView2Loader.dll is loaded as a DLL instead of linked in statically). The WebView2 processes and the Apple Music app are unaffected.
+  - Every result file records `toolchain`. The product is still built with MSVC.
+  - Verified here: every exe imports only Windows system DLLs (plus WebView2Loader.dll for the engine). Not verified: running them. Wine 9.0 aborts at startup in this container, so the first real run is yours.
 - **2026-12: The Linux harness numbers are never mixed with Windows numbers.** Every result file names its OS, and every non-Windows file says "NOT a Windows measurement".
 - **Open:** the spec's premise "Cider 3 is Rust plus WebView2" was not measured. A fair comparison would measure Cider on the same PC with the same spike tooling. That step is optional and not in `run-phase0.ps1`.

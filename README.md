@@ -19,7 +19,7 @@ The spike code is in `spike/` and is throwaway: it exists to measure. No product
 | [PERF.md](PERF.md) | Memory per process per scenario, and frame times |
 | [DECISIONS.md](DECISIONS.md) | Decisions, and the open questions that need your answer |
 
-The Windows measurements come from `spike\tools\run-phase0.ps1` on your PC (see SETUP.md). Until those results are in, every Windows number in PERF.md reads "pending".
+The Windows measurements come from `spike\tools\run-phase0.ps1` on your PC (see SETUP.md). You can run it from the prebuilt package, which needs no Rust or Visual Studio, or build the tools from source. Until those results are in, every Windows number in PERF.md reads "pending".
 
 ## Spike layout
 
@@ -30,7 +30,8 @@ spike/
   companion/  official Apple Music app: SMTC reader/controller, UI Automation, deep links
   ui/         Slint: 20,000-row song table + 500-album grid, scroll and memory benchmark
   api/        Apple Music API from Rust (reqwest), plus a local mock for tests
-  tools/      new-dev-token.ps1 (ES256 developer token), run-phase0.ps1 (runs everything)
+  tools/      new-dev-token.ps1 (ES256 developer token), run-phase0.ps1 (runs everything),
+              package-phase0.sh (cross-compiles the prebuilt Windows package on Linux)
   results/    measurements (private/ is git-ignored: personal data;
               linux-harness/ holds test runs from Linux, not Windows numbers)
 ```
