@@ -87,7 +87,7 @@ rustup component add clippy rustfmt
 **Option A: the prebuilt package.** It needs no Rust and no Visual Studio.
 
 1. Unblock `tempo-phase0-<commit>.zip` (right-click, Properties, Unblock), then extract it.
-2. In PowerShell, in the extracted `tempo-phase0` folder, run:
+2. Double-click `Run Phase 0.cmd` in the extracted `tempo-phase0` folder. It runs every step, including the 65-minute soak test at the end. Or, in PowerShell in that folder:
 
    ```powershell
    powershell -ExecutionPolicy Bypass -File tools\run-phase0.ps1 -Soak

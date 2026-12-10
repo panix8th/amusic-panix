@@ -42,6 +42,15 @@ cp "$loader" "$pkg/bin/"
 cp engine/page/engine.html engine/page/engine.js "$pkg/bin/page/"
 cp tools/run-phase0.ps1 tools/new-dev-token.ps1 "$pkg/tools/"
 cp "$repo/SETUP.md" "$pkg/SETUP.md"
+# Double-click entry point. It runs every step, the 65-minute soak test
+# included; extra arguments (for example -ApiWriteTests) are passed on.
+printf '%s\r\n' \
+    '@echo off' \
+    'rem Tempo Phase 0: runs every step, including the 65-minute soak test.' \
+    'rem Extra arguments are passed on, for example:  "Run Phase 0.cmd" -ApiWriteTests' \
+    'powershell -NoProfile -ExecutionPolicy Bypass -File "%~dp0tools\run-phase0.ps1" -Soak %*' \
+    'echo.' \
+    'pause' > "$pkg/Run Phase 0.cmd"
 
 # Windows-only DLLs a MinGW build might pull in by accident must not appear.
 for exe in "$pkg"/bin/*.exe; do
@@ -78,16 +87,19 @@ SETUP.md, sections 1 to 5, has the details.
 
 Run
 ---
-In PowerShell, in this folder:
+Double-click "Run Phase 0.cmd". Or, in PowerShell in this folder:
 
    powershell -ExecutionPolicy Bypass -File tools\\run-phase0.ps1 -Soak
 
-- It takes about 45 minutes, plus 65 for -Soak. Keep speakers or headphones
-  on: some steps ask what you hear or see.
+- It takes about 45 minutes, plus 65 for the soak test at the end, which
+  needs no input. To skip the soak test, run the PowerShell command
+  without -Soak.
+- Keep speakers or headphones on: some steps ask what you hear or see.
 - Add -ApiWriteTests to also test writes. They love a song and restore its
   rating, re-add a song already in your library, and create a playlist named
   "Tempo Phase 0 test (safe to delete)". Delete that playlist afterwards.
-- Run single steps with -Only, for example: -Only probe,api
+- To run single steps, add -Only to the PowerShell command, for example:
+  -Only probe,api
 
 Results
 -------
