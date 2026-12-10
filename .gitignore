@@ -1,0 +1,24 @@
+# Build output
+target/
+
+# Secrets: never commit these (MusicKit private key, developer tokens, env files)
+*.p8
+*.jwt
+*.pem
+.env
+.env.*
+
+# Phase 0 personal data: raw API responses (your library), device names,
+# the Apple Music UI tree, artwork thumbnails, transcripts
+spike/results/private/
+
+# Node (only needed to rebuild the engine page; engine.js itself is committed)
+node_modules/
+
+# Editors and OS
+.vs/
+.vscode/
+.idea/
+*.swp
+Thumbs.db
+.DS_Store
