@@ -5,30 +5,35 @@ Newest first within each section. "Proposed" means it waits for your answer or f
 ## Open questions for you
 
 1. **Run Phase 0 on Windows.** Run `spike\tools\run-phase0.ps1` (see SETUP.md) and commit `spike/results/*.json|md`, or send them back. Every Windows number in PERF.md, and most of CAPABILITIES.md, waits for this.
-2. **Dependencies the spec doesn't name.** The spec says to ask first. The spike already uses these, because the listed crates need them:
 
-   | Crate / tool | Why | Size / risk |
-   | --- | --- | --- |
-   | `windows`, `windows-core` 0.62 | Win32/WinRT bindings: process memory, Credential Manager, SMTC, UI Automation, registry. `webview2-com` itself depends on them. | Microsoft-maintained; already in the graph through webview2-com and Slint |
-   | `windows-future` 0.3 | WinRT async types (`IAsyncOperation`) live there since windows 0.62 | Already in the graph through `windows` |
-   | `serde_json` | JSON for the engine IPC protocol, API responses and result files | Standard |
-   | `slint-build` | Compiles `.slint` files at build time | Build-time only; part of Slint |
-   | TypeScript (`tsc`, dev tool) | Compiles the engine page to one `engine.js`; the spec says "plain TypeScript" | Dev-time only; `engine.js` is committed |
-   | Python 3 (dev tool, optional) | `spike/api/test/mock_api.py`, a local stand-in for the API in tests | Dev-time only, standard library |
+The other questions (dependencies, token signing, Credential Manager, artwork decoding, gzip, origin claim) were yours to answer. On 2026-12-10 you asked me to choose; the answers are under [Dependencies](#dependencies).
 
-   Please confirm these, and answer the product-time questions below.
-3. **`tempo tokengen` signing (milestone 2).** The ES256 JWT needs ECDSA P-256 + SHA-256 in Rust. **Proposed:** (a), since it adds no new crates, keeping the PowerShell script as a fallback.
+## Dependencies
 
-   | Option | How | Crates |
-   | --- | --- | --- |
-   | (a) | Windows CNG through the `windows` crate (`BCryptImportKeyPair` / `BCryptSignHash`) | None new |
-   | (b) | RustCrypto `p256` + `ecdsa` + `sha2` (+ `pkcs8`) | About 10 small crates |
-   | (c) | Keep the PowerShell script only | None, but no `tempo tokengen` subcommand |
+Each crate count below comes from `cargo tree` for `x86_64-pc-windows-msvc`, measured against the spike's dependency graph (317 crates, most of them from Slint). Any further crate the spec doesn't list is still raised first.
 
-4. **Credential Manager.** The spec lists the `keyring` crate. The spike calls `CredWriteW`/`CredReadW` directly through `windows`, about 40 lines. On Windows, `keyring` is a wrapper around the same calls. **Proposed:** keep the direct calls and drop `keyring`. Say if you prefer `keyring`.
-5. **Compressed API responses.** Without reqwest's `gzip` feature, every response arrives uncompressed. `spike-api` measures the saving for a 100-song library page. The feature pulls in `flate2` (plus `miniz_oxide`). This only matters for the initial library sync. **Proposed:** decide after the Windows numbers.
-6. **Artwork decoding (milestone 3).** Real thumbnails need a JPEG decoder. **Proposed:** WIC (Windows Imaging Component) through the `windows` crate. It adds no crates and can scale while decoding (JPEG DCT scaling), so a 160 px tile never decodes the 3000 px original. The alternative is the `image` crate (with `zune-jpeg`): portable, but larger. Slint's own image loading is off, because the workspace disables Slint's default features.
-7. **Developer token `origin` claim.** Apple calls it optional for web clients. The default token has none. See CAPABILITIES.md, Risks, for when to try one.
+- **2026-12: The extra crates the spike uses are accepted.**
+  - `windows`, `windows-core` 0.62: Win32/WinRT bindings. `webview2-com` depends on them anyway.
+  - `windows-future` 0.3: the WinRT async types.
+  - `serde_json`: engine IPC, API responses and result files.
+  - `slint-build`: compiles `.slint` files at build time.
+  - Dev tools only: TypeScript (`tsc`, builds the engine page; `engine.js` is committed) and Python 3 (the API mock).
+- **2026-12: `tempo tokengen` signs with Windows CNG through the `windows` crate. 0 new crates.**
+  - `CryptDecodeObjectEx` parses the PKCS#8 `.p8`.
+  - `BCryptImportKeyPair` + `BCryptSignHash` produce the 64-byte `r‖s` signature that an ES256 JWT uses as is.
+  - `BCryptVerifySignature` checks the signature before the token is written.
+  - All of these exist in windows 0.62, with the `Win32_Security_Cryptography` feature (type-checked).
+  - Rejected: RustCrypto `p256` (+33 crates) and `ring` (+3 crates, with C and assembly in the build).
+  - Testing: the JWT assembly (header, claims, base64url) is portable and unit-tested everywhere; the signing call is tested on Windows. `new-dev-token.ps1` stays as the fallback.
+- **2026-12: Credential Manager is reached through direct `CredWriteW` / `CredReadW` / `CredDeleteW` calls, not the `keyring` crate.** keyring 4.2 with only its Windows store would add 8 crates, `regex` among them, to wrap the 40 lines the spike already has.
+- **2026-12: Artwork is decoded with the `image` crate (JPEG through zune-jpeg), on the same version as Slint's. 0 new crates.**
+  - Slint's winit backend always turns on its image decoders, so `image` 0.25 with JPEG and PNG is already compiled into every Slint app on Windows. This corrects an earlier note here that said Slint's image loading was off.
+  - It is portable, tested on Linux too, and needs no COM apartment on the decoding thread.
+  - Rejected: WIC. It adds no crates either, but brings COM to every decoding thread and Windows-only code for work the bundled decoder already does. WIC's one advantage, scaling while decoding, is not needed: Apple's `{w}x{h}` template delivers the exact size.
+- **2026-12: reqwest's `gzip` feature is on. +3 small crates:** `async-compression`, `compression-codecs`, `compression-core`. `flate2` is already in the graph through Slint's PNG support.
+  - Why: the first sync of a 20,000-song library is the largest download Tempo makes, and JSON compresses well. Decompression keeps no memory once a response is read.
+  - The Phase 0 API step measures the real saving. If Apple's API turns out not to compress, the feature goes.
+- **2026-12: The developer token has no `origin` claim by default.** Apple calls the claim optional for web clients. A token made with `-Origin https://engine.tempo.example` is only the retry if sign-in fails (CAPABILITIES.md, Risks).
 
 ## Architecture
 

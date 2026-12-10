@@ -75,7 +75,7 @@ The real API results are pending.
 | Rename playlist, remove tracks, delete playlist, remove from library | none | **not possible** with documented endpoints. Apple staff have said the API only adds to the library and to editable playlists ([forum 107807](https://developer.apple.com/forums/thread/107807), [683035](https://developer.apple.com/forums/thread/683035), [707759](https://developer.apple.com/forums/thread/707759)). Tempo will show a clear message and offer to open the item in Apple Music. The spike does not call undocumented endpoints. |
 | Map "title + artist" (all Companion Mode sees) to a catalog id | catalog search; `songs?filter[isrc]=` | pending. Measured as the share of chart songs whose top search hit is the right song. Needed for artwork at our size, lyrics lookup and stats in Companion Mode. |
 | Artwork at exact sizes | `{w}x{h}` URL template | pending. Fetches 160, 320 and 600 px and checks the JPEG dimensions and byte sizes. |
-| Compressed responses | `Accept-Encoding: gzip` | pending. Measures bytes on the wire for 100 library songs. Decoding gzip would need reqwest's `gzip` feature: a dependency question in DECISIONS.md. |
+| Compressed responses | `Accept-Encoding: gzip` | pending. Measures bytes on the wire for 100 library songs. Tempo turns on reqwest's `gzip` feature (DECISIONS.md, Dependencies). |
 
 ### Tokens
 
